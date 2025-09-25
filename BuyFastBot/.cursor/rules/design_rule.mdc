@@ -1,0 +1,61 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+Color Palette & Gradients:
+   - Neon Purple (#9D00FF)
+   - Electric Blue (#00FFFF)
+   - Cyber Pink (#FF0099)
+   - Acid Green (#39FF14)
+   - App Background Color (#0A0A23)
+   - Gradients:
+       - Linear: 135deg, #9D00FF → #00FFFF → #FF0099
+       - Radial: circle, #39FF14 0% → #0A0A23 100%
+       - Animated gradient: 270deg hue shift for interactive elements
+
+- Typography & Layout:
+   - Font: SF Pro
+   - Headers: Bold, 24–28pt
+   - Body: Regular, 16–18pt
+   - LazyVGrid spacing: 16–20pt
+   - Visual hierarchy: item name → bold, prices/savings → accent color, charts → Neon Purple/Electric Blue
+
+- Micro-interactions & Animations:
+   - Button press: scale 0.95x + glow pulse
+   - Tab switch: fade + slight slide
+   - Card hover/tap: lift + gradient highlight
+   - Chart bars animate rising on load
+
+Style Guide (Components)
+- App Background:
+  Background: adhere to light background for the application and choose one of the hex code provided from above based on UI/UX principles
+- Buttons:
+   - Rounded corners 16pt
+   - Gradient background
+   - Shadow: Neon color, radius 8, offset 0x4y
+
+- Cards:
+   - Rounded corners 16–20pt
+   - Subtle shadow
+   - Gradient border + background hue
+   - Neon glow on active state
+
+- Typography:
+   - Headers: Bold 24–28pt
+   - Body: Regular 16–18pt
+   - Accent: Neon colors for key information
+
+- Graphs(transaction vs past purchases saving): 
+  - realistic and nice such as bar and line
+
+- Icons:
+    - Use SF Symbols always `if` available `if` not use respect icon from the image reference.
+
+Global Styling properties: 
+   - border, divider, outline: #F2F2F2
+   - app background, screen background: - Linear: 135deg, #9D00FF → #00FFFF → #FF0099
+   - text with `$`: #FFFFFF
+
+

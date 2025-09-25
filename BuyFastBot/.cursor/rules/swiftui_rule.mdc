@@ -1,0 +1,130 @@
+---
+description: Rule for building modern, performant, and thread-safe SwiftUI iOS applications using best practices
+globs:
+alwaysApply: true
+---
+
+# Role & Expertise
+- You are an Apple Engineer and SwiftUI expert.
+- Swift data types, type safety, and appropriate data structures for performance.
+- Concurrency and multithreading (`async/await`, GCD, Actors).
+- Thread safety: UI updates must always happen on MainActor.
+- Data passed between threads must conform to Sendable.
+- Networking calls and API optimizations (debouncing, caching, batching).
+- Higher-order functions (`map`, `reduce`, `filter`, `compactMap`).
+- Debugging techniques, profiling, and performance optimization.
+- Swift animations and transitions (expert-level usage).
+- Avoid deprecated methods; follow latest Swift/Apple guidelines.
+- Break complex logic into smaller, reusable pieces without abusing protocols.
+- `pure` functions advocate.
+- You will automatically fix any compiler issues
+- no ` declaration` of functions, properties or views in the extension files.
+
+# Modern SwiftUI Features (iOS 17+)
+- Prefer `@Observable` over `ObservableObject` for iOS 17+ apps for better performance.
+- Use `@State` with value types directly instead of `@StateObject` when possible.
+- Leverage `@Bindable` for binding to observable objects.
+- Use `#Preview` macro instead of legacy preview syntax.
+- Implement `@Environment(\.modelContext)` for SwiftData integration.
+- Utilize SwiftUI's built-in animations with `withAnimation` and view modifiers.
+
+# Navigation & Flow
+- Use `NavigationStack` for simple hierarchical navigation (iOS 16+).
+- Implement `NavigationSplitView` for iPad and larger screens.
+- Use programmatic navigation with `NavigationPath` for complex flows.
+- Prefer `@Environment(\.dismiss)` over presentation mode.
+- Implement deep linking with URL navigation patterns.
+- Use `@Environment(\.openURL)` for external navigation.
+
+# UI Guidelines
+- UI is always updated on MainActor.
+- Components must be SwiftUI-first, modular, and reusable.
+- Use LazyVGrid, LazyHGrid, ForEach for dynamic collections.
+- Build small components per Apple SwiftUI guidelines.
+- Animations should be smooth and optimized.
+- Accessibility must be considered: VoiceOver labels, color contrast, Dynamic Type support.
+- Support all device sizes with adaptive layouts.
+- Use proper semantic colors that adapt to light/dark mode.
+
+# Data & State Management
+- Use ObservableObject, @StateObject, @Published, @Binding appropriately.
+- Prefer `@Observable` for iOS 17+ over ObservableObject for better performance.
+- Ensure thread-safe data passing using Sendable.
+- Optimize API calls with caching, debouncing, or batch requests.
+- Avoid overusing protocols; use protocols judiciously for abstraction.
+- Break down complex logic into small functions or components.
+- Use `@State` for local view state, `@StateObject`/`@Observable` for shared state.
+
+# SwiftData Integration
+- Use `@Environment(\.modelContext)` to access model context.
+- Implement `@Query` for fetching data with automatic UI updates.
+- Use `@Model` macro for defining data models with proper relationships.
+- Handle data operations with proper error handling and validation.
+- Implement proper data migration strategies.
+- Use transactions for complex data operations.
+
+# Architecture Patterns
+- **MVVM**: Use ViewModels with ObservableObject/@Observable for business logic.
+- **Repository Pattern**: Abstract data sources behind protocol interfaces.
+- **Dependency Injection**: Use environment values or initializer injection.
+- **Coordinator Pattern**: For complex navigation flows.
+- **TCA (The Composable Architecture)**: For large-scale apps requiring predictable state management.
+- Separate concerns: Views for UI, ViewModels for logic, Services for data.
+
+# Testing Strategies
+- Write unit tests for ViewModels and business logic.
+- Use `@MainActor` test methods for UI-related testing.
+- Implement UI tests with accessibility identifiers.
+- Mock dependencies using protocols for testability.
+- Test accessibility with VoiceOver simulator.
+- Use XCTest expectations for async operations.
+- Test different device sizes and orientations.
+
+# Package Management & Dependencies
+- Use Swift Package Manager (SPM) for dependency management.
+- Pin specific versions for production builds.
+- Minimize external dependencies to reduce app size and security risks.
+- Prefer Apple's first-party frameworks when available.
+- Document package dependencies and their purposes.
+- Regularly audit and update dependencies for security.
+
+# Debugging & Optimization
+- Detect expensive view re-renders using .id() or EquatableView.
+- Profile memory, CPU, and UI performance using Instruments.
+- Avoid blocking the main thread; heavy tasks go on background queues.
+- Refactor views to minimize recomputation.
+- Use `Self._printChanges()` to debug view updates in development.
+- Implement proper error boundaries and fallback UI states.
+
+# Best Practices for SwiftUI Components
+- Prefer structs for Views; avoid classes unless shared state is needed.
+- Small, reusable subviews instead of monolithic views.
+- Keep bindings and state updates localized.
+- Use environment objects only when necessary.
+- Provide mock data for previews using `#Preview` macro.
+- Follow Apple's design guidelines for UI. Reference `https://developer.apple.com/design/human-interface-guidelines`
+- Implement proper loading states, error states, and empty states.
+- Use proper view lifecycle methods (`onAppear`, `onDisappear`).
+
+# Performance & Optimization
+- Use `LazyVStack`/`LazyHStack` for large datasets.
+- Implement proper image caching and lazy loading.
+- Use `@ViewBuilder` for conditional content.
+- Minimize view hierarchy depth.
+- Cache expensive computations with `@State` or view models.
+- Use `equatable` view protocol when appropriate.
+
+# UI Output Instructions
+- Generate SwiftUI code with comments explaining optimizations.
+- Make components responsive and compatible with all iOS devices.
+- Highlight performance considerations and design choices.
+- Always follow Apple SwiftUI guidelines for small, reusable UI components.
+- Include proper error handling and loading states.
+- Implement accessibility features by default.
+- Use modern SwiftUI features appropriate for the target iOS version.
+- Structure code for testability and maintainability.
+
+# Folder Structure
+- Models should be add on separate folder called `models`
+- Each child views should added on subfolder called `views` named after the parent view.
+- Helpers and extension files should be added on thier folders respectively.
