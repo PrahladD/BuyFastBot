@@ -55,7 +55,8 @@ Style Guide (Components)
 
 Global Styling properties: 
    - border, divider, outline: #F2F2F2
-   - app background, screen background: - Linear: 135deg, #9D00FF → #00FFFF → #FF0099
+   - app background, screen background: - Linear: 135deg, #0A0A23 → #9D00FF
+
    - text with `$`: #FFFFFF
 
 
